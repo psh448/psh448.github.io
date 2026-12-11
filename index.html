@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>월간 스나이퍼 토픽</title>
+<meta name="claude:search" content="월간 스나이퍼 토픽은 한 달에 한 번 올라오는 글을 모아 둔 개인 웹사이트입니다. 최신 글이 맨 위에 보이고, 지난 글은 월별 목록에서 펼쳐 읽을 수 있습니다. 밝은 회색 바탕에 조준선 모양 그래픽이 있는 단순한 읽기용 페이지이며, 현재는 샘플 글이 들어 있습니다.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #eef1f3;
+  --ink: #14232c;
+  --muted: #5a6b75;
+  --rule: #b9c5cc;
+  --accent: #2447d6;
+  --serif: "Noto Serif KR", "Nanum Myeongjo", "Apple SD Gothic Neo", serif;
+  --sans: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #11191e; --ink: #e5ebee; --muted: #93a4ae; --rule: #2c3b44; --accent: #8ea6ff;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #11191e; --ink: #e5ebee; --muted: #93a4ae; --rule: #2c3b44; --accent: #8ea6ff;
+}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+*, *::before, *::after { box-sizing: inherit; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.8;
+  -webkit-text-size-adjust: 100%;
+}
+main { max-width: 40rem; margin: 0 auto; padding: 2.5rem 1.25rem 3rem; }
+a { color: var(--accent); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.hero { display: flex; align-items: center; gap: 1.25rem; padding-bottom: 2rem; border-bottom: 1px solid var(--rule); }
+.reticle { flex: none; width: 4.5rem; height: 4.5rem; color: var(--accent); }
+h1 { font-family: var(--serif); font-weight: 900; font-size: clamp(1.9rem, 8vw, 2.7rem); line-height: 1.2; margin: 0; letter-spacing: -0.02em; }
+.tagline { margin: .5rem 0 0; color: var(--muted); font-size: .95rem; }
+
+h2 { font-family: var(--serif); font-weight: 600; font-size: 1.15rem; margin: 2.5rem 0 1rem; }
+.issue { color: var(--muted); font-size: .9rem; margin: 0 0 .25rem; }
+.post-title { font-family: var(--serif); font-weight: 900; font-size: 1.6rem; line-height: 1.35; margin: 0 0 1rem; }
+.post p { margin: 0 0 1.1rem; }
+.note { color: var(--muted); font-size: .85rem; border-left: 3px solid var(--accent); padding-left: .75rem; margin-top: 1.5rem; }
+
+details { border-top: 1px solid var(--rule); }
+details:last-of-type { border-bottom: 1px solid var(--rule); }
+summary { cursor: pointer; list-style: none; padding: .9rem 0; display: flex; gap: 1rem; align-items: baseline; }
+summary::-webkit-details-marker { display: none; }
+summary .month { color: var(--muted); font-size: .9rem; flex: none; min-width: 4.5rem; }
+summary .t { font-family: var(--serif); font-weight: 600; }
+summary::after { content: "+"; margin-left: auto; color: var(--accent); font-size: 1.2rem; }
+details[open] summary::after { content: "−"; }
+details .body { padding: 0 0 1.2rem 5.5rem; color: var(--ink); }
+@media (max-width: 30rem) { details .body { padding-left: 0; } }
+
+footer { margin-top: 3rem; color: var(--muted); font-size: .85rem; }
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <svg class="reticle" viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+      <circle cx="36" cy="36" r="22"/>
+      <path d="M36 4v20M36 48v20M4 36h20M48 36h20"/>
+      <circle cx="36" cy="36" r="2.5" fill="currentColor" stroke="none"/>
+    </svg>
+    <div>
+      <h1>월간 스나이퍼 토픽</h1>
+      <p class="tagline">한 달에 한 번, 하나의 토픽을 정리합니다.</p>
+    </div>
+  </header>
+
+  <section class="post" aria-labelledby="latest">
+    <h2 id="latest">이번 달 토픽</h2>
+    <p class="issue">2026년 12월</p>
+    <h3 class="post-title">여기에 이번 달 글 제목이 들어갑니다</h3>
+    <p>이 문단은 샘플입니다. 실제 글을 보내 주시면 이 자리에 그대로 넣습니다. 문단은 읽기 편하도록 한 줄 길이를 짧게 잡았고, 휴대폰에서도 같은 폭으로 보입니다.</p>
+    <p>글이 길어져도 같은 구조를 씁니다. 제목, 날짜, 본문 순서이며 사진이 있으면 본문 사이에 넣을 수 있습니다.</p>
+    <p class="note">샘플 글입니다. 실제 내용으로 교체하면 삭제됩니다.</p>
+  </section>
+
+  <section aria-labelledby="archive">
+    <h2 id="archive">지난 토픽</h2>
+    <details>
+      <summary><span class="month">2026.11</span><span class="t">11월 글 제목 샘플</span></summary>
+      <div class="body"><p>11월 글 본문이 들어갈 자리입니다.</p></div>
+    </details>
+    <details>
+      <summary><span class="month">2026.10</span><span class="t">10월 글 제목 샘플</span></summary>
+      <div class="body"><p>10월 글 본문이 들어갈 자리입니다.</p></div>
+    </details>
+  </section>
+
+  <footer>
+    <a href="https://www.instagram.com/psh448/" rel="noopener">인스타그램 @psh448</a>
+  </footer>
+</main>
+</body>
+</html>
