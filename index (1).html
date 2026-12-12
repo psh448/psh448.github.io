@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>월간 스나이퍼 토픽</title>
+<meta name="claude:search" content="월간 스나이퍼 토픽은 정밀 사격 관련 주제를 한 달에 하나씩 정리해 올리는 개인 웹사이트입니다. 현재는 12월 호(#18)로 양각대에 전방 압력을 주는 기법과 영점 변화를 다루며, 한국어와 영어 버전을 버튼으로 바꿔 읽을 수 있습니다. 밝은 회색 바탕에 조준선 모양 그래픽이 있는 단순한 읽기용 페이지입니다.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #eef1f3;
+  --ink: #14232c;
+  --muted: #5a6b75;
+  --rule: #b9c5cc;
+  --accent: #2447d6;
+  --serif: "Noto Serif KR", "Nanum Myeongjo", "Apple SD Gothic Neo", serif;
+  --sans: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #11191e; --ink: #e5ebee; --muted: #93a4ae; --rule: #2c3b44; --accent: #8ea6ff;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #11191e; --ink: #e5ebee; --muted: #93a4ae; --rule: #2c3b44; --accent: #8ea6ff;
+}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+*, *::before, *::after { box-sizing: inherit; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.8;
+  -webkit-text-size-adjust: 100%;
+}
+main { max-width: 40rem; margin: 0 auto; padding: 2.5rem 1.25rem 3rem; }
+a { color: var(--accent); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.hero { display: flex; align-items: center; gap: 1.25rem; padding-bottom: 2rem; border-bottom: 1px solid var(--rule); }
+.reticle { flex: none; width: 4.5rem; height: 4.5rem; color: var(--accent); }
+h1 { font-family: var(--serif); font-weight: 900; font-size: clamp(1.9rem, 8vw, 2.7rem); line-height: 1.2; margin: 0; letter-spacing: -0.02em; }
+.tagline { margin: .5rem 0 0; color: var(--muted); font-size: .95rem; }
+
+h2 { font-family: var(--serif); font-weight: 600; font-size: 1.15rem; margin: 2.5rem 0 1rem; }
+.issue { color: var(--muted); font-size: .9rem; margin: 0 0 .25rem; }
+.post-title { font-family: var(--serif); font-weight: 900; font-size: 1.6rem; line-height: 1.35; margin: 0 0 1rem; }
+.post p { margin: 0 0 1.1rem; }
+.note { color: var(--muted); font-size: .85rem; border-left: 3px solid var(--accent); padding-left: .75rem; margin-top: 1.5rem; }
+
+details { border-top: 1px solid var(--rule); }
+details:last-of-type { border-bottom: 1px solid var(--rule); }
+summary { cursor: pointer; list-style: none; padding: .9rem 0; display: flex; gap: 1rem; align-items: baseline; }
+summary::-webkit-details-marker { display: none; }
+summary .month { color: var(--muted); font-size: .9rem; flex: none; min-width: 4.5rem; }
+summary .t { font-family: var(--serif); font-weight: 600; }
+summary::after { content: "+"; margin-left: auto; color: var(--accent); font-size: 1.2rem; }
+details[open] summary::after { content: "−"; }
+details .body { padding: 0 0 1.2rem 5.5rem; color: var(--ink); }
+@media (max-width: 30rem) { details .body { padding-left: 0; } }
+
+.car { position: relative; margin: 0 0 1.5rem; }
+.track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 6px; background: var(--rule); -webkit-overflow-scrolling: touch; }
+.track::-webkit-scrollbar { display: none; }
+.slide { flex: 0 0 100%; scroll-snap-align: center; aspect-ratio: 1 / 1; max-height: 75vh; display: flex; }
+.slide img, .slide video, .slide iframe { width: 100%; height: 100%; object-fit: contain; display: block; border: 0; }
+.nav { display: none; position: absolute; top: 50%; transform: translateY(-50%); width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 0; background: rgba(20, 35, 44, .65); color: #fff; font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.nav.prev { left: .6rem; } .nav.next { right: .6rem; }
+@media (hover: hover) { .nav { display: block; } }
+.dots { display: flex; justify-content: center; gap: .4rem; margin-top: .7rem; }
+.dot { width: .5rem; height: .5rem; padding: 0; border-radius: 50%; border: 0; background: var(--rule); cursor: pointer; }
+.dot[aria-current="true"] { background: var(--accent); }
+.lang { display: flex; gap: .5rem; margin: 0 0 1.25rem; }
+.lang button { background: none; border: 1px solid var(--rule); color: var(--ink); border-radius: 999px; padding: .3rem .9rem; font: inherit; font-size: .85rem; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--paper); font-weight: 700; }
+footer { margin-top: 3rem; color: var(--muted); font-size: .85rem; }
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <svg class="reticle" viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+      <circle cx="36" cy="36" r="22"/>
+      <path d="M36 4v20M36 48v20M4 36h20M48 36h20"/>
+      <circle cx="36" cy="36" r="2.5" fill="currentColor" stroke="none"/>
+    </svg>
+    <div>
+      <h1>월간 스나이퍼 토픽</h1>
+      <p class="tagline">한 달에 한 번, 하나의 토픽을 정리합니다.</p>
+    </div>
+  </header>
+
+  <section class="post" aria-labelledby="latest">
+    <h2 id="latest">이번 달 토픽</h2>
+    <div class="car" id="car" role="region" aria-label="사진과 영상" hidden>
+      <div class="track" id="track" tabindex="0"></div>
+      <button class="nav prev" id="prev" type="button" aria-label="이전">‹</button>
+      <button class="nav next" id="next" type="button" aria-label="다음">›</button>
+      <div class="dots" id="dots"></div>
+    </div>
+    <div class="lang" role="group" aria-label="언어 선택">
+      <button type="button" data-l="ko" aria-pressed="true">한국어</button>
+      <button type="button" data-l="en" aria-pressed="false">English</button>
+    </div>
+
+    <div lang="ko" data-lang="ko">
+      <p class="issue">#18 · 2026년 12월</p>
+      <h3 class="post-title">양각대 로딩(Bipod Preload)과 영점 변화</h3>
+      <p>먼저 이 주제를 알려준 @reloadingallday에게 감사합니다.</p>
+      <p>정밀 사격에서 전통적으로 가르쳐 온 기술 중 하나는 엎드려쏴 자세에서 양각대에 전방 압력을 가해 사수와 총기를 긴장 상태로 유지하는 것이다. 이는 조준 안정성과 반동 제어에 도움을 주며, 'Loading a Bipod' 또는 'Bipod Preload'라고 불린다.</p>
+      <p>최근에는 양각대에 로딩하지 않도록 지도하는 강사들도 있어 의견이 나뉜다. 어느 한쪽을 정답으로 단정하기보다 직접 두 방법을 경험하고 차이를 확인하는 것이 가장 좋다고 생각한다.</p>
+      <p>한편, AR 플랫폼 가스건은 양각대에 가하는 압력에 따라 영점이 변할 수 있다. 정확히는 양각대 자체가 아니라 핸드가드에 가해진 방향성 압력으로 총열이 움직일 가능성 때문이다. 핸드가드가 총열 너트에 닿는 구조에서는 압력으로 핸드가드가 휘면 총열 위치에도 영향을 줄 수 있다.</p>
+      <p>이에 직접 두 가지 모델로 양각대를 강하게 전방으로 밀며 실사격 테스트를 진행한 결과, 두 모델 모두 100m에서 약 5cm의 하탄이 발생했다. 이 결과를 바탕으로 일관된 사격을 위해 AR 플랫폼 가스건에서는 양각대에 전방 압력을 가하지 않도록 하고 있다.</p>
+    </div>
+
+    <div lang="en" data-lang="en" hidden>
+      <p class="issue">#18 · December 2026</p>
+      <h3 class="post-title">Bipod Preload and Zero Shift</h3>
+      <p>First, thanks to @reloadingallday for bringing this topic to my attention.</p>
+      <p>A traditional precision-shooting technique is to apply forward pressure to the bipod while shooting prone, creating tension between the shooter and rifle for a more stable position, better aiming stability, and recoil control. This is known as "Loading a Bipod" or "Bipod Preload."</p>
+      <p>Some instructors now teach shooters not to load the bipod, creating differing opinions. Rather than declaring one method correct, I believe it is best to try both and experience the difference.</p>
+      <p>On AR-platform gas guns, bipod pressure can cause a zero shift. More precisely, directional pressure on the handguard—not the bipod itself—may cause the barrel to shift. Because the handguard contacts the barrel nut, pressure-induced flex can affect the barrel's position.</p>
+      <p>In live-fire tests with two rifle models, strong forward pressure on the bipod produced an approximately 5 cm downward POI shift at 100 meters in both rifles.</p>
+      <p>Based on these results, I avoid applying forward pressure to the bipod when using AR-platform gas guns to maintain consistency.</p>
+    </div>
+  </section>
+
+  <footer>
+    <a href="https://www.instagram.com/psh448/" rel="noopener">인스타그램 @psh448</a>
+  </footer>
+</main>
+<script>
+document.querySelectorAll(".lang button").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var l = b.getAttribute("data-l");
+    document.querySelectorAll(".lang button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    document.querySelectorAll("[data-lang]").forEach(function (d) { d.hidden = d.getAttribute("data-lang") !== l; });
+  });
+});
+</script>
+<script>
+/* 사진·영상 목록: 여기에 항목을 추가하면 맨 위에서 옆으로 넘겨 볼 수 있습니다.
+   {type: "image", src: "images/18-1.jpg", alt: "사진 설명"}
+   {type: "video", src: "videos/18-1.mp4", alt: "영상 설명"}
+   {type: "youtube", id: "유튜브영상ID", alt: "영상 설명"} */
+var MEDIA = [
+  { type: "image", src: "18-1.jpg" },
+  { type: "image", src: "18-2.jpg" },
+  { type: "image", src: "18-3.jpg" },
+  { type: "image", src: "18-4.jpg" },
+  { type: "video", src: "18-5.mp4" }
+];
+
+(function () {
+  var car = document.getElementById("car");
+  if (!MEDIA.length) return;
+  var track = document.getElementById("track");
+  var dots = document.getElementById("dots");
+  MEDIA.forEach(function (m, i) {
+    var slide = document.createElement("div");
+    slide.className = "slide";
+    var el;
+    if (m.type === "video") {
+      el = document.createElement("video");
+      el.src = m.src; el.controls = true; el.playsInline = true; el.preload = "metadata";
+      el.setAttribute("aria-label", m.alt || "영상");
+    } else if (m.type === "youtube") {
+      el = document.createElement("iframe");
+      el.src = "https://www.youtube-nocookie.com/embed/" + m.id;
+      el.title = m.alt || "영상"; el.loading = "lazy"; el.allowFullscreen = true;
+    } else {
+      el = document.createElement("img");
+      el.src = m.src; el.alt = m.alt || ""; if (i > 0) el.loading = "lazy";
+    }
+    slide.appendChild(el);
+    track.appendChild(slide);
+    var d = document.createElement("button");
+    d.type = "button"; d.className = "dot"; d.setAttribute("aria-label", (i + 1) + "번째 보기");
+    d.addEventListener("click", function () { track.scrollTo({ left: i * track.clientWidth, behavior: "smooth" }); });
+    dots.appendChild(d);
+  });
+  function sync() {
+    var i = Math.round(track.scrollLeft / track.clientWidth);
+    Array.prototype.forEach.call(dots.children, function (d, k) { d.setAttribute("aria-current", String(k === i)); });
+    Array.prototype.forEach.call(track.querySelectorAll("video"), function (v, k) { if (v.parentNode !== track.children[i]) v.pause(); });
+  }
+  track.addEventListener("scroll", sync, { passive: true });
+  document.getElementById("prev").addEventListener("click", function () { track.scrollBy({ left: -track.clientWidth, behavior: "smooth" }); });
+  document.getElementById("next").addEventListener("click", function () { track.scrollBy({ left: track.clientWidth, behavior: "smooth" }); });
+  if (MEDIA.length < 2) { dots.hidden = true; document.getElementById("prev").hidden = true; document.getElementById("next").hidden = true; }
+  car.hidden = false;
+  sync();
+})();
+</script>
+</body>
+</html>
